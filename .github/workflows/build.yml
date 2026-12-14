@@ -1,0 +1,17 @@
+name: Check Swift Build on macOS
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Download project files
+        uses: actions/checkout@v4
+
+      - name: Build App Playground
+        working-directory: ./MyApp.swiftpm
+        run: xcodebuild build -scheme MyApp -destination 'generic/platform=iOS'
